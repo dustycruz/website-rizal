@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tracing the Footsteps of Dr. Jose Rizal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0D2B4E;
+  --blue: #1A4B8C;
+  --sky: #3E7FD4;
+  --pale: #EAF1FB;
+  --mist: #F4F8FD;
+  --white: #FFFFFF;
+  --ink: #0A1A2E;
+  --mid: #4A6080;
+  --rule: rgba(13,43,78,0.12);
+  --rule-strong: rgba(13,43,78,0.22);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--white);
+  color:var(--ink);
+  font-family:'Inter',sans-serif;
+  font-size:16px;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+/* NAV */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  background:rgba(255,255,255,0.96);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule);
+}
+.nav-inner{
+  max-width:1080px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  height:54px;padding:0 1.5rem;
+}
+.nav-brand{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.05rem;font-weight:600;
+  color:var(--navy);text-decoration:none;
+  letter-spacing:0.01em;
+}
+.nav-links{display:flex;gap:0;list-style:none}
+.nav-links a{
+  font-size:0.72rem;font-weight:400;letter-spacing:0.06em;
+  text-transform:uppercase;color:var(--mid);
+  text-decoration:none;padding:0.4rem 0.7rem;
+  border-radius:4px;transition:color 0.18s,background 0.18s;
+}
+.nav-links a:hover{color:var(--blue);background:var(--pale)}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:20px;height:1.5px;background:var(--navy);border-radius:1px}
+.mobile-menu{
+  display:none;flex-direction:column;
+  background:var(--white);padding:0.75rem 1.5rem 1.25rem;gap:0;
+  border-top:1px solid var(--rule);
+}
+.mobile-menu a{
+  font-size:0.8rem;text-transform:uppercase;letter-spacing:0.06em;
+  color:var(--mid);text-decoration:none;padding:0.6rem 0;
+  border-bottom:1px solid var(--rule);
+}
+.mobile-menu.open{display:flex}
+@media(max-width:768px){.nav-links{display:none}.hamburger{display:flex}}
+
+/* HERO */
+#hero{
+  min-height:100vh;
+  background:var(--navy);
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;
+  padding:7rem 1.5rem 4rem;
+  position:relative;overflow:hidden;
+}
+.hero-grid-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;
+}
+.hero-glow{
+  position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);
+  width:600px;height:400px;
+  background:radial-gradient(ellipse, rgba(62,127,212,0.22) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-inner{max-width:720px;margin:0 auto;position:relative}
+.hero-eyebrow{
+  font-size:0.7rem;font-weight:500;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--sky);
+  margin-bottom:1.8rem;opacity:0.9;
+}
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.8rem,7vw,5.2rem);
+  font-weight:300;line-height:1.05;
+  color:var(--white);margin-bottom:0.4rem;
+  letter-spacing:-0.01em;
+}
+.hero-title em{font-style:italic;color:#7EB8F7}
+.hero-rule{width:48px;height:1px;background:var(--sky);margin:1.8rem auto;opacity:0.5}
+.hero-sub{
+  font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;
+  color:rgba(255,255,255,0.4);margin-bottom:2rem;
+}
+.hero-members{
+  display:flex;flex-wrap:wrap;justify-content:center;
+  gap:0.3rem 1.8rem;margin-bottom:2rem;
+}
+.hero-member{font-size:0.88rem;color:rgba(255,255,255,0.65);letter-spacing:0.02em}
+.hero-date{font-size:0.75rem;color:rgba(255,255,255,0.3);letter-spacing:0.08em;margin-bottom:3rem}
+.hero-scroll{
+  display:inline-flex;flex-direction:column;align-items:center;gap:0.5rem;
+  background:none;border:none;cursor:pointer;
+  font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:rgba(255,255,255,0.35);
+  animation:bob 2.2s ease-in-out infinite;
+}
+.hero-scroll svg{width:16px;height:16px;stroke:currentColor;fill:none}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+
+/* SECTIONS */
+.section{position:relative}
+.section-inner{max-width:960px;margin:0 auto;padding:5rem 1.5rem}
+.section-inner.narrow{max-width:740px}
+.eyebrow{
+  font-size:0.65rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--sky);margin-bottom:0.9rem;display:block;
+}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.9rem,4vw,2.8rem);
+  font-weight:300;color:var(--navy);line-height:1.15;
+  margin-bottom:0.35rem;
+}
+.section-rule{width:36px;height:1px;background:var(--sky);margin:1.4rem 0 2rem;opacity:0.7}
+p{margin-bottom:0.9rem}
+p:last-child{margin-bottom:0}
+
+/* ALT BG */
+.bg-mist{background:var(--mist)}
+.bg-pale{background:var(--pale)}
+.bg-navy{background:var(--navy)}
+.bg-white{background:var(--white)}
+
+/* INTRO */
+.intro-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:1px;
+  border:1px solid var(--rule);border-radius:12px;overflow:hidden;
+  margin-top:2.5rem;background:var(--rule);
+}
+.intro-cell{
+  background:var(--white);padding:1.8rem;
+}
+.intro-cell h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;font-weight:600;color:var(--navy);
+  margin-bottom:0.5rem;
+}
+.intro-cell p{font-size:0.88rem;color:var(--mid);line-height:1.65}
+.cell-icon{font-size:1.25rem;margin-bottom:0.8rem;display:block;opacity:0.7}
+@media(max-width:600px){.intro-grid{grid-template-columns:1fr}}
+
+/* PLACE SECTIONS */
+.place-layout{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:3.5rem;align-items:start;
+}
+.place-layout.flip{direction:rtl}
+.place-layout.flip>*{direction:ltr}
+@media(max-width:700px){.place-layout,.place-layout.flip{grid-template-columns:1fr;direction:ltr}}
+.place-text p{font-size:0.92rem;color:var(--mid);line-height:1.75}
+.callout{
+  border-left:2px solid var(--sky);
+  padding:0.8rem 1rem;
+  background:var(--pale);
+  border-radius:0 6px 6px 0;
+  font-size:0.85rem;color:var(--blue);
+  margin:1.2rem 0;line-height:1.6;
+}
+
+/* PHOTO UPLOAD */
+.photo-wrap{position:relative}
+.photo-slot{
+  width:100%;min-height:280px;
+  border:1.5px dashed rgba(62,127,212,0.4);
+  border-radius:10px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:0.7rem;text-align:center;padding:2rem;
+  cursor:pointer;position:relative;
+  background:var(--mist);
+  transition:border-color 0.2s,background 0.2s;
+}
+.photo-slot:hover{border-color:var(--sky);background:var(--pale)}
+.photo-slot input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer;z-index:2}
+.photo-slot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 9px;
+  z-index: 1;
+  display: block;
+}
+.slot-icon{font-size:1.6rem;opacity:0.3}
+.slot-label{font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--mid);opacity:0.7}
+.slot-hint{font-size:0.75rem;color:var(--sky);opacity:0.8}
+.photo-caption{
+  width:100%;margin-top:0.6rem;
+  font-size:0.78rem;color:var(--mid);
+  background:transparent;border:none;
+  border-bottom:1px solid var(--rule-strong);
+  padding:0.35rem 0.2rem;outline:none;letter-spacing:0.02em;text-align:center;
+  font-family:'Inter',sans-serif;
+}
+.photo-caption::placeholder{color:var(--mid);opacity:0.4}
+
+/* EXHIBITS */
+.exhibit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-top:2rem}
+.exhibit-card{
+  border:1px solid var(--rule);border-radius:10px;overflow:hidden;
+  background:var(--white);transition:border-color 0.2s,transform 0.25s;
+}
+.exhibit-card:hover{border-color:rgba(62,127,212,0.4);transform:translateY(-3px)}
+.exhibit-card-img .photo-slot{min-height:180px;border-radius:0;border:none;border-bottom:1px solid var(--rule)}
+.exhibit-card-img .photo-slot:hover{border-radius:0}
+.exhibit-body{padding:1.3rem}
+.exhibit-tag{
+  display:inline-block;font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--sky);background:var(--pale);
+  padding:0.18rem 0.5rem;border-radius:4px;margin-bottom:0.65rem;
+}
+.exhibit-body h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;font-weight:600;color:var(--navy);
+  margin-bottom:0.5rem;line-height:1.3;
+}
+.exhibit-body p{font-size:0.84rem;color:var(--mid);line-height:1.65}
+
+/* GALLERY */
+.gallery-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;
+  margin-top:2rem;
+}
+.gallery-frame{
+  border:1px solid var(--rule);border-radius:8px;overflow:hidden;
+  background:var(--white);
+}
+.gallery-ph{
+  width:100%;aspect-ratio:4/3;
+  background:var(--mist);
+  border-bottom:1px solid var(--rule);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:0.3rem;text-align:center;padding:0.5rem;
+  cursor:pointer;position:relative;
+  transition:background 0.2s;
+}
+.gallery-ph:hover{background:var(--pale)}
+.gallery-ph input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer;z-index:2}
+.gallery-ph img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.gallery-ph-label{font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--mid);opacity:0.5;pointer-events:none}
+.gph-icon{font-size:1.2rem;opacity:0.25;pointer-events:none}
+.gallery-cap{
+  font-size:0.7rem;color:var(--mid);opacity:0.6;
+  text-align:center;padding:0.5rem 0.6rem;
+  letter-spacing:0.02em;
+}
+@media(max-width:580px){.gallery-grid{grid-template-columns:1fr 1fr}}
+
+/* REFLECTIONS */
+.reflection-cards{display:flex;flex-direction:column;gap:1rem;margin-top:2rem}
+.reflection-card{border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--white)}
+.reflection-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 1.3rem;cursor:pointer;
+  background:var(--white);gap:1rem;
+  transition:background 0.15s;
+}
+.reflection-header:hover{background:var(--mist)}
+.reflection-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.05rem;font-weight:600;color:var(--navy);
+}
+.reflection-header svg{width:16px;height:16px;stroke:var(--sky);fill:none;flex-shrink:0;transition:transform 0.25s}
+.reflection-header.open svg{transform:rotate(180deg)}
+.reflection-body{display:none;padding:0 1.3rem 1.4rem;border-top:1px solid var(--rule)}
+.reflection-body.open{display:block}
+.rq{
+  font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--sky);margin-top:1.1rem;margin-bottom:0.35rem;
+}
+.rq:first-child{margin-top:1rem}
+.ra{
+  width:100%;font-family:'Inter',sans-serif;font-size:0.86rem;
+  color:var(--ink);line-height:1.65;
+  background:var(--mist);border:1px solid var(--rule);border-radius:6px;
+  padding:0.6rem 0.75rem;resize:vertical;outline:none;min-height:64px;
+  transition:border-color 0.18s;
+}
+.ra:focus{border-color:var(--sky)}
+
+/* LESSONS */
+.lessons-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem;margin-top:2rem}
+.lesson-card{
+  border:1px solid var(--rule);border-radius:10px;
+  padding:1.5rem 1rem;text-align:center;background:var(--white);
+  transition:border-color 0.2s,transform 0.25s;cursor:default;
+}
+.lesson-card:hover{border-color:rgba(62,127,212,0.4);transform:translateY(-2px)}
+.lesson-icon{font-size:1.5rem;margin-bottom:0.7rem;display:block;opacity:0.75}
+.lesson-card h3{font-size:0.88rem;font-weight:500;color:var(--navy);margin-bottom:0.4rem}
+.lesson-card p{font-size:0.78rem;color:var(--mid);line-height:1.6}
+
+/* VALUES */
+.values-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem;margin-top:2rem}
+.value-card{
+  background:var(--navy);border-radius:10px;
+  padding:1.6rem 1rem;text-align:center;
+  border:1px solid rgba(62,127,212,0.3);
+  transition:background 0.25s,transform 0.25s;cursor:default;
+}
+.value-card:hover{background:var(--blue);transform:translateY(-2px)}
+.value-icon{font-size:1.5rem;margin-bottom:0.7rem;display:block;opacity:0.75}
+.value-card h3{font-size:0.9rem;font-weight:500;color:#7EB8F7;margin-bottom:0.4rem}
+.value-card p{font-size:0.78rem;color:rgba(255,255,255,0.55);line-height:1.6}
+
+/* QUOTES */
+#quotes .section-title{color:var(--white)}
+#quotes .eyebrow{color:rgba(126,184,247,0.8)}
+#quotes .section-rule{opacity:0.25}
+.quote-carousel{max-width:640px;margin:0 auto}
+.quote-slide{display:none;animation:qfade 0.45s ease}
+.quote-slide.active{display:block}
+@keyframes qfade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.quote-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.2rem,2.8vw,1.55rem);
+  font-style:italic;font-weight:300;
+  color:rgba(255,255,255,0.85);line-height:1.6;
+  margin-bottom:1rem;
+}
+.quote-text::before{content:'\201C'}
+.quote-text::after{content:'\201D'}
+.quote-author{font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(126,184,247,0.6)}
+.quote-nav{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:2.2rem}
+.q-btn{
+  background:none;border:1px solid rgba(255,255,255,0.15);
+  border-radius:50%;width:32px;height:32px;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:border-color 0.18s;color:rgba(255,255,255,0.5);
+}
+.q-btn:hover{border-color:rgba(255,255,255,0.4);color:rgba(255,255,255,0.8)}
+.q-btn svg{width:12px;height:12px;stroke:currentColor;fill:none}
+.q-dots{display:flex;gap:6px}
+.q-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.2);cursor:pointer;transition:background 0.18s;border:none}
+.q-dot.active{background:var(--sky)}
+
+/* CONCLUSION */
+.conclusion-box{
+  border:1px solid var(--rule);border-radius:10px;
+  padding:2rem 2.2rem;background:var(--mist);
+  line-height:1.8;color:var(--mid);margin-top:1.5rem;
+  font-size:0.94rem;
+}
+.conclusion-box p+p{margin-top:0.75rem}
+.conclusion-ending{
+  text-align:center;margin-top:2rem;
+  font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--sky);opacity:0.6;
+}
+
+/* FOOTER */
+footer{
+  background:var(--navy);color:rgba(255,255,255,0.5);
+  text-align:center;padding:3rem 1.5rem;
+}
+.footer-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.15rem;font-weight:300;color:rgba(255,255,255,0.8);
+  margin-bottom:0.4rem;
+}
+.footer-sub{font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--sky);opacity:0.6;margin-bottom:1rem}
+.footer-names{font-size:0.82rem;opacity:0.45;margin-bottom:0.4rem}
+.footer-pride{font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--sky);opacity:0.35;margin-top:1.2rem}
+
+/* BTT */
+#btt{
+  position:fixed;bottom:1.5rem;right:1.5rem;z-index:400;
+  width:38px;height:38px;
+  background:var(--white);border:1px solid var(--rule-strong);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  opacity:0;pointer-events:none;transition:opacity 0.25s,background 0.18s;
+  box-shadow:0 2px 8px rgba(13,43,78,0.12);
+}
+#btt.visible{opacity:1;pointer-events:all}
+#btt:hover{background:var(--pale)}
+#btt svg{width:14px;height:14px;stroke:var(--navy);fill:none}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 0.55s ease,transform 0.55s ease}
+.reveal.visible{opacity:1;transform:none}
+.rd1{transition-delay:0.08s}.rd2{transition-delay:0.16s}.rd3{transition-delay:0.24s}
+
+/* LOADER */
+#loader{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--navy);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;
+  transition:opacity 0.5s,visibility 0.5s;
+}
+#loader.hidden{opacity:0;visibility:hidden}
+.loader-name{
+  font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:300;
+  color:rgba(255,255,255,0.7);letter-spacing:0.04em;text-align:center;padding:0 1rem;
+}
+.loader-bar-wrap{width:160px;height:1px;background:rgba(255,255,255,0.1);border-radius:1px;overflow:hidden}
+.loader-bar{height:100%;background:var(--sky);width:0%;animation:lbar 1.8s ease forwards}
+@keyframes lbar{to{width:100%}}
+
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .hero-scroll{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-name">Tracing the Footsteps of<br>Dr. Jose Rizal</div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+</div>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-brand">Rizal Field Study</a>
+    <ul class="nav-links">
+      <li><a href="#intro">Intro</a></li>
+      <li><a href="#luneta">Luneta</a></li>
+      <li><a href="#martyrdom">Martyrdom</a></li>
+      <li><a href="#museum">Museum</a></li>
+      <li><a href="#exhibits">Exhibits</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#reflections">Reflections</a></li>
+
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#intro" onclick="closeMobile()">Introduction</a>
+    <a href="#luneta" onclick="closeMobile()">Luneta Park</a>
+    <a href="#martyrdom" onclick="closeMobile()">Martyrdom</a>
+    <a href="#museum" onclick="closeMobile()">National Museum</a>
+    <a href="#exhibits" onclick="closeMobile()">Exhibits</a>
+    <a href="#gallery" onclick="closeMobile()">Gallery</a>
+    <a href="#reflections" onclick="closeMobile()">Reflections</a>
+    <a href="#lessons" onclick="closeMobile()">Lessons</a>
+    <a href="#values" onclick="closeMobile()">Values</a>
+    <a href="#quotes" onclick="closeMobile()">Quotes</a>
+    <a href="#conclusion" onclick="closeMobile()">Conclusion</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero" class="section">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Life and Works of Rizal</div>
+    <h1 class="hero-title"><em>The Life of </em><br>Dr. Jose Rizal</h1>
+    <div class="hero-rule"></div>
+    <div class="hero-members">
+      <span class="hero-member">Samantha Allysa Cerrudo</span>
+      <span class="hero-member">Laurence Mirandilla</span>
+      <span class="hero-member">Dusty Cruz</span>
+    </div>
+    <div class="hero-date">Date:June 7, 2026, S.Y. 2025-2026</div>
+    <div class="hero-date">Submitted to: Sir Jordan Matuguinas</div>
+    <button class="hero-scroll" onclick="document.getElementById('intro').scrollIntoView({behavior:'smooth'})">
+      <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      Begin
+    </button>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section id="intro" class="section bg-white">
+  <div class="section-inner">
+    <span class="eyebrow reveal">Section I</span>
+    <h2 class="section-title reveal">Introduction</h2>
+    <div class="section-rule reveal rd1"></div>
+    <div class="text-col reveal rd2" style="max-width:680px">
+      <p style="color:var(--mid);font-size:0.94rem">As students studying the life and works of Dr. Jose Rizal, we wanted to do more than just read about him in books. We thought that visiting the actual places connected to his story would help us understand his life better.</p>
+      <p style="color:var(--mid);font-size:0.94rem">For this field study project, our group visited two places: <strong style="color:var(--navy);font-weight:500">Luneta Park (Rizal Park)</strong> and <strong style="color:var(--navy);font-weight:500">National Museums</strong>. They are located in Manila and they have a strong connection to Rizal and to Philippine history.</p>
+    </div>
+    <div class="intro-grid reveal rd3">
+      <div class="intro-cell">
+        <span class="cell-icon">🌿</span>
+        <h3>Luneta Park</h3>
+        <p>The place where Dr. Jose Rizal was executed on December 30, 1896. Today it is one of the most important national landmarks in the Philippines, his monument standing as a testament to his sacrifice.</p>
+      </div>
+      <div class="intro-cell">
+        <span class="cell-icon">🏛️</span>
+        <h3>National Museums</h3>
+        <p>The National Museum of Natural History houses exhibits about Philippine nature, science, and culture. We also got the chance to see artworks and exhibits directly related to Rizal and Philippine history.</p>
+      </div>
+      <div class="intro-cell">
+        <span class="cell-icon">🎯</span>
+        <h3>What We Share Here</h3>
+        <p>We created this website to share what we experienced and learned. We want other students to see how visiting historical places can change the way you look at history  it is not just a textbook story anymore.</p>
+      </div>
+      <div class="intro-cell">
+        <span class="cell-icon">🎯</span>
+        <h3>History-themed website</h3>
+        <p>Reflections on the Visit, understanding Rizal's Legacy, Lessons from the Journey and Historical Insights</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LUNETA -->
+<section id="luneta" class="section bg-mist">
+  <div class="section-inner">
+    <span class="eyebrow reveal">Section II</span>
+    <h2 class="section-title reveal">Luneta Park</h2>
+    <div class="section-rule reveal rd1"></div>
+    <div class="place-layout reveal rd2">
+      <div class="place-text">
+        <p>Luneta Park, also known as Rizal Park, is one of the most well-known public parks in the whole country. It is located right in the heart of Manila, near Intramuros. The park covers a big area and is open to everyone  students, families, tourists, and locals alike.</p>
+        <p>The park was named after Dr. Jose Rizal because it is the place where he was executed by the Spanish colonial government on December 30, 1896. His monument stands in the center of the park, and underneath it is a marble chamber where his remains are buried.</p>
+        <p>Going to Luneta made us realize that history is not just something you read about  it is something that actually happened in real places. When you stand there and look at the monument, you feel a sense of respect and gratitude for what Rizal did for the country.</p>
+        <div class="callout">Every December 30, Rizal Day is celebrated here. The whole nation gathers to remember and honor Dr. Jose Rizal's sacrifice.</div>
+      </div>
+      <div>
+        <div class="photo-wrap">
+          <div class="photo-slot" id="ph-luneta">
+            <img src="images/luneta.jpg" alt="Luneta Park">
+          </div>
+          <textarea class="photo-caption" placeholder="The Rizal Monument, Luneta Park"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARTYRDOM -->
+<section id="martyrdom" class="section bg-white">
+  <div class="section-inner">
+    <span class="eyebrow reveal">Section III</span>
+    <h2 class="section-title reveal">Martyrdom of Dr. Jose Rizal</h2>
+    <p style="font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--mid);margin-bottom:0;margin-top:0.1rem" class="reveal rd1">Bagumbayan, Manila</p>
+    <div class="section-rule reveal rd2"></div>
+    <div class="place-layout flip reveal rd2">
+      <div class="place-text">
+        <p>On December 30, 1896, Dr. Jose Rizal was shot by a firing squad at Bagumbayan  the place we now call Luneta. He was only 35 years old. The Spanish colonial government accused him of being behind the Philippine Revolution, even though Rizal himself was against armed uprising and believed in peaceful change through education and writing.</p>
+        <p>Before he died, Rizal wrote a poem called <em>Mi Ultimo Adios</em> (My Last Farewell). In it, he talked about his love for the Philippines and his hope that one day the country would be free. He faced his death calmly and bravely.</p>
+        <p>His execution had the opposite effect of what the Spanish government wanted. Instead of silencing the movement for independence, it made Filipinos more determined. Rizal became a symbol of courage and love for country.</p>
+        <p>For us as students, learning about his martyrdom at the actual site helped us understand what it really means to stand up for what you believe in  even when it costs everything.</p>
+      </div>
+      <div>
+        <div class="photo-wrap">
+          <div class="photo-slot" id="ph-martyr">
+            <img src="images/martyr.jpg" alt="Luneta Park">
+          </div>
+          <textarea class="photo-caption" placeholder="The martyrdom of Dr. Jose Rizal"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXHIBITS -->
+<section id="exhibits" class="section bg-white">
+  <div class="section-inner">
+    <span class="eyebrow reveal">Gallery</span>
+    <h2 class="section-title reveal">Exhibits We Saw</h2>
+    <div class="section-rule reveal rd1"></div>
+    <div class="exhibit-grid">
+      <div class="exhibit-card reveal">
+        <div class="exhibit-card-img">
+          <div class="photo-slot" id="ph-spoliarium" style="min-height:180px;border-radius:0;border:none;border-bottom:1px solid var(--rule)">
+            <img src="images/rizalexec.jpg" alt="Rizal Execution">
+          </div>
+        </div>
+        <div class="exhibit-body">
+          <span class="exhibit-tag">Station 10: The Execution</span>
+          <h3>The Execution</h3>
+          <p>As the hour drew near, the captain pulled out his saber and commanded "PREPAREN... APUNTEN... FUEGO!" Rizal, in a valiant effort, turned his bullet-ridden body clockwise (to the right) to face his shooters and fell to the ground dead, with his face upwards towards the morning sun.</p>
+        </div>
+      </div>
+      <div class="exhibit-card reveal rd1">
+        <div class="exhibit-card-img">
+          <div class="photo-slot" id="ph-rizalart" style="min-height:180px;border-radius:0;border:none;border-bottom:1px solid var(--rule)">
+            <img src="images/mock.jpg" alt="Mock Trial">
+          </div>
+        </div>
+        <div class="exhibit-body">
+          <span class="exhibit-tag">Station 2: The Mock Trial</span>
+          <h3>The Mock Trial</h3>
+          <p>On December 26, 1896, Rizal was brought before the mock court to face charges of rebellion, sedition, and illegal association. The term "mock" is used because Rizal's fate had already been decided. He was sentenced to death by firing squad in Bagumbayan, now known as Luneta or Rizal Park.</p>
+        </div>
+      </div>
+      <div class="exhibit-card reveal rd2">
+        <div class="exhibit-card-img">
+          <div class="photo-slot" id="ph-intramuros" style="min-height:180px;border-radius:0;border:none;border-bottom:1px solid var(--rule)">
+            <img src="images/last.jpg" alt="Last Meeting">
+          </div>
+        </div>
+        <div class="exhibit-body">
+          <span class="exhibit-tag">Station 3: The Last Meeting</span>
+          <h3>The Last Meeting</h3>
+          <p>On December 29, 1896, one day before his execution, Jose Rizal was visited by his family  including his mother Teodora Alonso and his sisters Josefa and Lucia  inside his prison cell at Fort Santiago in Intramuros, Manila.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MUSEUM -->
+<section id="museum" class="section bg-mist">
+  <div class="section-inner">
+    <span class="eyebrow reveal">Section IV</span>
+    <h2 class="section-title reveal">National Museum of Natural History</h2>
+    <p style="font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--mid);margin-top:0.1rem" class="reveal rd1">Manila, Philippines</p>
+    <div class="section-rule reveal rd2"></div>
+    <div class="place-layout reveal rd2">
+      <div class="place-text">
+        <p>The National Museum of Natural History is one of the most beautiful buildings in Manila. It used to be the Department of Agriculture building and was recently renovated. When you walk inside, you will see a huge "Tree of Life" structure in the center  it goes from the ground floor all the way up to the glass dome on top.</p>
+        <p>Museums are important because they keep the things that tell the story of our country. When you visit a museum, you are not just looking at old objects  you are learning about who we are as a people and where we came from.</p>
+        <p>During our visit, we explored the different floors and saw various exhibits. What really stood out for us was the collection of artworks connected to Rizal and Philippine history. It made history feel less like a subject and more like a story we are all part of.</p>
+        <div class="callout">The museum is free to visit for Filipinos  a reminder that learning about our history should be available to everyone.</div>
+      </div>
+      <div>
+        <div class="photo-wrap">
+          <div class="photo-slot" id="ph-museum">
+            <img src="images/history.jpg">
+          </div>
+          <textarea class="photo-caption" placeholder="National Museum of Natural History"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="section bg-mist">
+  <div class="section-inner">
+    <span class="eyebrow reveal">Section V</span>
+    <h2 class="section-title reveal">National Museum of Fine Arts Gallery</h2>
+    <p style="font-size:0.8rem;color:var(--mid);margin-top:0.2rem" class="reveal rd1">Exhibits we saw</p>
+    <div class="section-rule reveal rd2"></div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-frame">
+        <div class="gallery-ph" id="gph-1"><img id="gph-1-img" src="images/hero.jpg" alt="Group Photo 1"></div>
+        <div class="gallery-cap">Photo 1</div>
+      </div>
+      <div class="gallery-frame">
+        <div class="gallery-ph" id="gph-2"><img id="gph-2-img" src="images/spol.jpg" alt="Group Photo 2"></div>
+        <div class="gallery-cap">Photo 2</div>
+      </div>
+      <div class="gallery-frame">
+        <div class="gallery-ph" id="gph-3"><img id="gph-3-img" src="images/rizz.jpg" alt="Group Photo 3"></div>
+        <div class="gallery-cap">Photo 3</div>
+      </div>
+      <div class="gallery-frame">
+        <div class="gallery-ph" id="gph-4"><img id="gph-4-img" src="images/fine.jpg" alt="Group Photo 4"></div>
+        <div class="gallery-cap">Photo 4</div>
+      </div>
+      <div class="gallery-frame">
+        <div class="gallery-ph" id="gph-5"><img id="gph-5-img" src="images/group.jpg" alt="Group Photo"></div>
+        <div class="gallery-cap">Group Photo</div>
+      </div>
+      <div class="gallery-frame">
+        <div class="gallery-ph" id="gph-6"><img id="gph-6-img" src="images/bus.jpg" alt="Group Photo 6"></div>
+        <div class="gallery-cap">Photo 6</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFLECTIONS -->
+<section id="reflections" class="section bg-mist">
+  <div class="section-inner">
+    <span class="eyebrow reveal">Section VII</span>
+    <h2 class="section-title reveal">Our Reflections</h2>
+    <div class="section-rule reveal rd1"></div>
+
+    <div class="reflection-cards reveal rd2">
+
+      <!-- SAMANTHA -->
+      <div class="reflection-card">
+        <div class="reflection-header" onclick="toggleRef(this)">
+          <span class="reflection-name">Samantha Allysa Cerrudo</span>
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="reflection-body">
+          <div class="rq">What did you learn?</div>
+          <p style="font-size:0.88rem;color:var(--mid);line-height:1.75">Dr. Jose Rizal wasn't just a political figure or a name in a history book  he was a deeply multifaceted artist, doctor, and writer who used every talent he had to uplift others. Seeing the artifacts up close made me realize how much intent and emotion he poured into his novels and poetry to wake up a nation.</p>
+
+          <div class="rq">How does this place connect to Rizal's life and values?</div>
+          <p style="font-size:0.88rem;color:var(--mid);line-height:1.75">The sites stand as a physical testament to his dedication. It is where he spent his time thinking, writing, and sacrificing his comfort. It connects deeply to his values of compassion and excellence, showing that he didn't just talk about change  he built the intellectual foundations for it.</p>
+
+          <div class="rq">How does this inspire you as a Filipino student?</div>
+          <p style="font-size:0.88rem;color:var(--mid);line-height:1.75">It inspires me to look at my own education not just as a path to a career, but as a tool to help my community. Rizal proved that a student armed with a pen, focus, and love for their country can change the course of history.</p>
+
+          <div class="rq">Which part of Rizal's life story resonated with you the most during the tour?</div>
+          <p style="font-size:0.88rem;color:var(--mid);line-height:1.75">His time in exile and his final days resonated with me the most. Despite being isolated and knowing the dangers he faced, he never stopped teaching local children or practicing medicine. His resilience in the face of absolute uncertainty is incredibly moving.</p>
+
+          <div class="rq">If Dr. Jose Rizal were alive today, what do you think he would say?</div>
+          <p style="font-size:0.88rem;color:var(--mid);line-height:1.75">I think he would be proud of how globally recognized and expressive Filipinos have become, but he would gently remind us not to lose our identity. He would likely challenge us to fight modern misinformation with the same critical thinking and dedication to truth that he used against colonial propaganda.</p>
+
+          <div class="rq">How did visiting these sites strengthen your identity and pride as a Filipino?</div>
+          <p style="font-size:0.88rem;color:var(--mid);line-height:1.75">Standing where he stood made our history feel alive rather than distant. It made me proud to belong to a race of people capable of such profound intellect, courage, and artistic brilliance in the face of oppression.</p>
+
+          <div class="rq">Which value of Rizal stood out to you most, and how can you apply it in your daily life?</div>
+          <p style="font-size:0.88rem;color:var(--mid);line-height:1.75">His compassion stood out the most. He genuinely cared for the plight of regular everyday Filipinos. I can apply this by being more attentive to the needs of my classmates, volunteering when I can, and using my voice to lift others up instead of tearing them down.</p>
+
+          <div class="rq">What concrete steps can you take to contribute to your school, community, or nation?</div>
+          <p style="font-size:0.88rem;color:var(--mid);line-height:1.75">I will actively participate in school organizations that promote civic awareness and Filipino culture. In my community, I want to help clean up our local spaces and use my social media presence to share accurate historical facts and highlight local community issues that need attention.</p>
+        </div>
+      </div>
+
+      <!-- LAURENCE -->
+      <div class="reflection-card">
+        <div class="reflection-header" onclick="toggleRef(this)">
+          <span class="reflection-name">Laurence Mirandilla</span>
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="reflection-body">
+          <div class="rq">What did you learn?</div>
+          <p style="font-size:0.88rem;color:var(--mid);line-height:1.75">I learned how incredibly vast Rizal's hunger for knowledge was. He didn't just specialize in one thing  he mastered medicine, literature, languages, and even land surveying. This tour opened my eyes to how he used his education as his primary shield and weapon.</p>
+
+          <div class="rq">How does this place connect to Rizal's life and values?</div>
+          <p style="font-size:0.88rem;color:var(--mid);line-height:1.75">These historical sites reflect his belief that enlightenment is the true path to freedom. The preservation of these spaces connects to his value of historical awareness  understanding where we came from so we can better navigate where we are going as a society.</p>
+
+          <div class="rq">How does this inspire you as a Filipino student?</div>
+          <p style="font-size:0.88rem;color:var(--mid);line-height:1.75">It makes me want to stop taking my education for granted. Rizal had to cross oceans and face systemic discrimination just to learn. As a student today, I want to take my studies seriously, think critically, and question things rather than just accepting them blindly.</p>
+
+          <div class="rq">Which part of Rizal's life story resonated with you the most during the tour?</div>
+          <p style="font-size:0.88rem;color:var(--mid);line-height:1.75">His youth and his time studying abroad really struck a chord with me. Knowing that he was just a young student  dealing with homesickness, tight budgets, and massive academic pressure while carrying the weight of his country's future  made him feel very human and relatable to me.</p>
+
+          <div class="rq">If Dr. Jose Rizal were alive today, what do you think he would say?</div>
+          <p style="font-size:0.88rem;color:var(--mid);line-height:1.75">He would probably praise our high literacy rates, but express worry over how easily we can be distracted by superficial things. He would urge the youth to use their access to technology not for division, but to educate themselves and solve pressing societal issues like poverty and corruption.</p>
+
+          <div class="rq">How did visiting these sites strengthen your identity and pride as a Filipino?</div>
+          <p style="font-size:0.88rem;color:var(--mid);line-height:1.75">It grounded my sense of belonging. Seeing the tangible evidence of our revolutionary history reminded me that our freedom was bought with immense sacrifice. It made me realize that being Filipino is a responsibility to honor that legacy.</p>
+
+          <div class="rq">Which value of Rizal stood out to you most, and how can you apply it in your daily life?</div>
+          <p style="font-size:0.88rem;color:var(--mid);line-height:1.75">The pursuit of knowledge stood out above all. I can apply this daily by going beyond the minimum requirements of my schoolwork, reading more deeply about current events, and practicing academic integrity in everything I do.</p>
+
+          <div class="rq">What concrete steps can you take to contribute to your school, community, or nation?</div>
+          <p style="font-size:0.88rem;color:var(--mid);line-height:1.75">I will offer peer tutoring to classmates who are struggling with their lessons to help foster a culture of learning. Additionally, I will practice responsible citizenship by strictly following community rules, managing my waste properly, and voting wisely in student council elections.</p>
+        </div>
+      </div>
+
+      <!-- DUSTY -->
+      <div class="reflection-card">
+        <div class="reflection-header" onclick="toggleRef(this)">
+          <span class="reflection-name">Dusty Cruz</span>
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="reflection-body">
+          <div class="rq">What did you learn?</div>
+          <p style="font-size:0.88rem;color:var(--mid);line-height:1.75">I learned that patriotism doesn't always have to be loud or violent. Rizal fought a revolution through his mind and his principles. The tour showed me that his love for the Philippines was woven into his everyday habits, his relationships, and his final steps at Bagumbayan.</p>
+
+          <div class="rq">How does this place connect to Rizal's life and values?</div>
+          <p style="font-size:0.88rem;color:var(--mid);line-height:1.75">The physical remnants of his life highlight his love of country and ultimate sacrifice. These spaces remind us of the heavy price that was paid for the liberties we enjoy today, serving as a permanent monument to his unwavering loyalty to the Filipino people.</p>
+
+          <div class="rq">How does this inspire you as a Filipino student?</div>
+          <p style="font-size:0.88rem;color:var(--mid);line-height:1.75">It challenges me to think outside of my own personal bubbles. It reminds me that as a student, I am part of a larger collective. Rizal's life inspires me to be a solution-oriented person who looks out for the welfare of my peers and my country.</p>
+
+          <div class="rq">Which part of Rizal's life story resonated with you the most during the tour?</div>
+          <p style="font-size:0.88rem;color:var(--mid);line-height:1.75">The moment he chose to return to the Philippines, knowing full well the legal and physical dangers awaiting him, deeply resonated with me. That took an unbelievable amount of courage. It shows he truly valued the fate of his motherland over his own survival.</p>
+
+          <div class="rq">If Dr. Jose Rizal were alive today, what do you think he would say?</div>
+          <p style="font-size:0.88rem;color:var(--mid);line-height:1.75">I think he would remind us of his famous quote that the youth are the hope of the fatherland, but he might ask us if we are living up to that title. He would encourage us to stop arguing online and instead work together on the ground to fix our communities.</p>
+
+          <div class="rq">How did visiting these sites strengthen your identity and pride as a Filipino?</div>
+          <p style="font-size:0.88rem;color:var(--mid);line-height:1.75">It took history out of the textbook and put it right in front of my eyes. It gave me a deep sense of gratitude. Knowing our ancestors fought so hard gives me the pride to stand tall and confidently say that I am a Filipino.</p>
+
+          <div class="rq">Which value of Rizal stood out to you most, and how can you apply it in your daily life?</div>
+          <p style="font-size:0.88rem;color:var(--mid);line-height:1.75">His love of country and courage stood out the most. I can apply this by practicing discipline in my daily life  supporting local Filipino products and businesses, speaking respectfully about our culture, and standing up for what is right even when it's uncomfortable.</p>
+
+          <div class="rq">What concrete steps can you take to contribute to your school, community, or nation?</div>
+          <p style="font-size:0.88rem;color:var(--mid);line-height:1.75">I will lead or join localized volunteer efforts, such as community feeding programs or neighborhood clean-ups. In school, I will advocate for a kinder, more inclusive environment by looking out for students who are marginalized or bullied.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- LESSONS -->
+<section id="lessons" class="section bg-mist">
+  <div class="section-inner">
+    <span class="eyebrow reveal">Section VIII</span>
+    <h2 class="section-title reveal">Lessons Learned</h2>
+    <div class="section-rule reveal rd1"></div>
+    <p class="reveal" style="max-width:680px;color:var(--mid);font-size:0.92rem;line-height:1.8;margin-bottom:2.5rem">
+      Our field trip brought history off the page and into our hands. Standing where Rizal stood, and seeing what he left behind, distilled five lessons we carry forward from the experience.
+    </p>
+    <div class="lessons-grid">
+      <div class="lesson-card reveal">
+        <span class="lesson-icon">🎓</span>
+        <h3>Education is Freedom</h3>
+        <p>Rizal proved that the pen can be more powerful than the sword. He used knowledge as his greatest weapon  a reminder to never take learning lightly.</p>
+      </div>
+      <div class="lesson-card reveal rd1">
+        <span class="lesson-icon">🌏</span>
+        <h3>History Lives Here</h3>
+        <p>Visiting these places taught us that history is not abstract. It happened in real spaces, to real people  and those places still carry the weight of those moments.</p>
+      </div>
+      <div class="lesson-card reveal rd3">
+        <span class="lesson-icon">🪴</span>
+        <h3>Culture Must Be Kept</h3>
+        <p>Seeing Filipino art, artifacts, and stories preserved in the museum reminded us that we each have a role in passing our heritage on to the next generation.</p>
+      </div>
+      <div class="lesson-card reveal rd3">
+        <span class="lesson-icon">⚖️</span>
+        <h3>Responsibility of Citizenship</h3>
+        <p>Rizal's story is a call to action for every Filipino. Being a good citizen is not passive  it asks something of us every single day.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section id="values" class="section bg-navy">
+  <div class="section-inner">
+    <span class="eyebrow reveal" style="color:rgba(126,184,247,0.7)">Section IX</span>
+    <h2 class="section-title reveal" style="color:rgba(255,255,255,0.85)">Rizal's Values</h2>
+    <div class="section-rule reveal rd1" style="background:rgba(126,184,247,0.3)"></div>
+    <p class="reveal" style="max-width:680px;color:rgba(255,255,255,0.5);font-size:0.92rem;line-height:1.8;margin-bottom:2.5rem">
+      Five core values shaped everything Rizal did  from the books he wrote to the way he lived his final hours. These are the ideals he believed could liberate a nation.
+    </p>
+    <div class="values-grid">
+      <div class="value-card reveal">
+        <span class="value-icon">🇵🇭</span>
+        <h3>Love of Country</h3>
+        <p>Every sacrifice Rizal made  exile, imprisonment, death  was made in service of the Filipino people and their right to dignity.</p>
+      </div>
+      <div class="value-card reveal rd1">
+        <span class="value-icon">📚</span>
+        <h3>Pursuit of Knowledge</h3>
+        <p>He mastered medicine, languages, science, and the arts. He believed an educated people could not be kept in chains.</p>
+      </div>
+      <div class="value-card reveal rd2">
+        <span class="value-icon">🦅</span>
+        <h3>Courage</h3>
+        <p>He returned to the Philippines knowing the danger awaiting him, and faced his execution with composure and grace.</p>
+      </div>
+      <div class="value-card reveal rd3">
+        <span class="value-icon">🔎</span>
+        <h3>Integrity</h3>
+        <p>He wrote the truth as he saw it, even when it was dangerous, and refused to recant his beliefs in exchange for his life.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONCLUSION -->
+<section id="conclusion" class="section bg-white">
+  <div class="section-inner narrow">
+    <span class="eyebrow reveal">Section XI</span>
+    <h2 class="section-title reveal">Conclusion</h2>
+    <div class="section-rule reveal rd1"></div>
+    <div class="reveal rd2" style="max-width:680px">
+      <p style="font-size:0.94rem;color:var(--mid);line-height:1.85;margin-bottom:0.85rem">Our visit to Luneta Park and the National Museum did something no textbook could  it put us inside the story. At Bagumbayan, the weight of Rizal's final moments was palpable. At the museum, we saw how his ideas and legacy live on through art, artifacts, and the enduring memory of the Filipino people.</p>
+      <p style="font-size:0.94rem;color:var(--mid);line-height:1.85;margin-bottom:0.85rem">We came home understanding that history is not a subject to be memorized. It is a responsibility to be carried. Rizal showed us that education, courage, and genuine love for one's country are not lofty ideals  they are practical tools that anyone can pick up and use.</p>
+      <p style="font-size:0.94rem;color:var(--mid);line-height:1.85;margin-bottom:2.5rem">For us as students, the most powerful takeaway was simple: Rizal was young once, too. What he chose to do with that youth changed the course of a nation. That choice, in however small a form, belongs to each of us as well.</p>
+      <div class="reveal rd3" style="padding-top:2rem;border-top:1px solid var(--rule);display:flex;flex-direction:column;align-items:center;gap:0.6rem;text-align:center">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-style:italic;font-weight:300;color:var(--navy);line-height:1.55;max-width:520px;opacity:0.85">Ang hindi marunong lumingon sa pinanggalingan ay hindi makararating sa paroroonan.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer style="background:var(--navy);padding:4rem 1.5rem 3rem;position:relative;overflow:hidden">
+  <div style="position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(62,127,212,0.35),transparent)"></div>
+  <div style="max-width:760px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start">
+    <div>
+      <div class="footer-title">Tracing the Footsteps<br>of Dr. Jose Rizal</div>
+      <div class="footer-sub">Life and Works of Rizal  Field Study</div>
+      <div style="width:28px;height:1px;background:rgba(62,127,212,0.3);margin:1rem 0"></div>
+      <div style="font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:0.4rem">Members</div>
+      <div style="font-size:0.82rem;color:rgba(255,255,255,0.5);line-height:1.9">
+        Samantha Allysa Cerrudo<br>
+        Laurence Mirandilla<br>
+        Dusty Cruz
+      </div>
+    </div>
+    <div style="padding-top:0.2rem;display:flex;flex-direction:column;gap:1.2rem">
+      <div>
+        <div style="font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:0.3rem">Submitted to</div>
+        <div style="font-size:0.85rem;color:rgba(255,255,255,0.5)">Sir Jordan Matuguinas</div>
+      </div>
+      <div>
+        <div style="font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:0.3rem">Date</div>
+        <div style="font-size:0.85rem;color:rgba(255,255,255,0.5)">June 7, 2026</div>
+      </div>
+      <div>
+        <div style="font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:0.3rem">School Year</div>
+        <div style="font-size:0.85rem;color:rgba(255,255,255,0.5)">2025 – 2026</div>
+      </div>
+      <div>
+        <div style="font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:0.3rem">Course</div>
+        <div style="font-size:0.85rem;color:rgba(255,255,255,0.5)">Life and Works of Rizal</div>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:2.5rem;border-top:1px solid rgba(62,127,212,0.12);padding-top:1.5rem;text-align:center;font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--sky);opacity:0.28">Made with love for the Philippines</div>
+</footer>
+
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('hidden'),1800));
+
+document.getElementById('hamburger').addEventListener('click',()=>document.getElementById('mobileMenu').classList.toggle('open'));
+function closeMobile(){document.getElementById('mobileMenu').classList.remove('open')}
+
+window.addEventListener('scroll',()=>document.getElementById('btt').classList.toggle('visible',scrollY>400));
+
+const revEls=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})},{threshold:0.08,rootMargin:'0px 0px -30px 0px'});
+revEls.forEach(el=>obs.observe(el));
+
+function toggleRef(header){
+  const body=header.nextElementSibling;
+  const open=body.classList.contains('open');
+  header.classList.toggle('open',!open);
+  body.classList.toggle('open',!open);
+}
+
+function setPhoto(input,id){
+  const file=input.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const img=document.getElementById(id+'-img');
+    const slot=document.getElementById(id);
+    img.src=e.target.result;img.style.display='block';
+    slot.querySelectorAll('.slot-icon,.slot-label,.slot-hint').forEach(el=>el.style.display='none');
+  };
+  reader.readAsDataURL(file);
+}
+
+function setGalleryPhoto(input,id){
+  const file=input.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const ph=document.getElementById(id);
+    const img=document.getElementById(id+'-img');
+    img.src=e.target.result;img.style.display='block';
+    ph.querySelectorAll('.gph-icon,.gallery-ph-label').forEach(el=>el.style.display='none');
+  };
+  reader.readAsDataURL(file);
+}
+
+const slides=document.querySelectorAll('.quote-slide');
+const dotsEl=document.getElementById('qDots');
+if(slides.length&&dotsEl){
+  let curQ=0,qTimer;
+  slides.forEach((_,i)=>{
+    const d=document.createElement('button');
+    d.className='q-dot'+(i===0?' active':'');
+    d.setAttribute('aria-label',`Quote ${i+1}`);
+    d.onclick=()=>{goQ(i);resetQ()};
+    dotsEl.appendChild(d);
+  });
+  function goQ(n){
+    slides[curQ].classList.remove('active');dotsEl.children[curQ].classList.remove('active');
+    curQ=(n+slides.length)%slides.length;
+    slides[curQ].classList.add('active');dotsEl.children[curQ].classList.add('active');
+  }
+  function moveQ(d){goQ(curQ+d);resetQ()}
+  function resetQ(){clearInterval(qTimer);qTimer=setInterval(()=>goQ(curQ+1),5500)}
+  resetQ();
+}
+</script>
+</body>
+</html>
